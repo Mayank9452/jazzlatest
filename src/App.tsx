@@ -1,4 +1,4 @@
-import React, { useEffect, useState, Suspense } from "react";
+import React, { lazy, useEffect, useState, Suspense } from "react";
 
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -13,9 +13,8 @@ import { fetchJazzHomeDataThunk } from "./features/jazzHome/jazzHomeSlice";
 import { fetchJazzProfileThunk } from "./features/jazzProfile/jazzProfileSlice";
 import Home from "./pages/home/index";
 
-
 import GameLoader from "./components/GameLoader";
-import NotFound from "./pages/NotFound";
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -27,7 +26,7 @@ const App: React.FC = () => {
   );
 
   const [authToken, setAuthToken] =
-    useState<string | null>(null);
+    useState<string | null>(() => sessionStorage.getItem("authToken"));
 
   // ✅ Capture testId once
   const [initialTestId] = useState(() => {

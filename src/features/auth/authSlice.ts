@@ -9,10 +9,19 @@ import {
   unsubscribeUserAPI,
   updateUser,
 } from "./authAPI";
-import Swal from "sweetalert2";
 import { frontendAPI, storage } from "@/config/config";
 import { toast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
+
+const fireErrorAlert = (title: string, text?: string) => {
+  void import("sweetalert2").then(({ default: Swal }) => {
+    Swal.fire({
+      icon: "error",
+      title,
+      text: text || "Something went wrong!",
+    });
+  });
+};
 
 export interface AuthState {
   data: any;
@@ -168,11 +177,7 @@ const authSlice = createSlice({
       .addCase(login.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error;
-        Swal.fire({
-          icon: "error",
-          title: "Login Failed",
-          text: `${action.error.message}` || "Something went wrong!",
-        });
+        fireErrorAlert("Login Failed", action.error.message);
       })
 
       .addCase(signup.pending, (state) => {
@@ -190,11 +195,7 @@ const authSlice = createSlice({
       .addCase(signup.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error;
-        Swal.fire({
-          icon: "error",
-          title: "Login Failed",
-          text: `${action.error.message}` || "Something went wrong!",
-        });
+        fireErrorAlert("Login Failed", action.error.message);
       })
 
       .addCase(signupAtom.pending, (state) => {
@@ -215,11 +216,7 @@ const authSlice = createSlice({
         state.data = null;
         // localStorage.removeItem(storage.auth);
         sessionStorage.removeItem(storage.auth);
-        Swal.fire({
-          icon: "error",
-          title: "Login Failed",
-          text: `${action.error.message}` || "Something went wrong!",
-        });
+        fireErrorAlert("Login Failed", action.error.message);
       })
 
       .addCase(updateUserDetails.pending, (state) => {
@@ -242,11 +239,7 @@ const authSlice = createSlice({
       .addCase(updateUserDetails.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.error;
-        Swal.fire({
-          icon: "error",
-          title: "Update Failed",
-          text: `${action.error.message}` || "Something went wrong!",
-        });
+        fireErrorAlert("Update Failed", action.error.message);
       })
 
       .addCase(checkAuthByIPThunk.pending, (state) => {

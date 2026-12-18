@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Coins, Gift, Phone, Trophy } from "lucide-react";
+import { Coins, Gift, Trophy } from "lucide-react";
 
 export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean }) {
   const [index, setIndex] = useState(0);
@@ -134,79 +133,27 @@ export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean 
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-all duration-500 ${isOverlay
-        ? "bg-black/80 backdrop-blur-lg text-white"
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-300 ${isOverlay
+        ? "bg-black/80 text-white"
         : "theme-loader-bg"
         }`}
     >
-      {/* ── NEON ATMOSPHERIC BACKGROUND GLOW ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30">
-        <div className="absolute top-[20%] left-[10%] w-[250px] h-[250px] bg-brand-yellow-100/15 blur-[100px] rounded-full animate-pulse" />
-        <div className="absolute bottom-[20%] right-[10%] w-[300px] h-[300px] bg-brand-gold-100/15 blur-[120px] rounded-full animate-pulse [animation-delay:1s]" />
-      </div>
-
       <div className="relative flex flex-col items-center gap-4 text-center max-w-sm px-6">
-        {/* ── PORTAL BRAND LOGO ── */}
-        {/* <motion.div
-          initial={{ y: -30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative z-10 flex flex-col items-center gap-2"
-        >
-          <motion.img
-            src="/assets/images/img/gamenow-logo-new.png"
-            alt="GameNow Logo"
-            className="h-16 w-auto object-contain filter drop-shadow-[0_0_20px_rgba(6,182,212,0.4)]"
-            animate={{
-              scale: [1, 1.03, 1],
-            }}
-            transition={{
-              duration: 2.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            onError={(e) => {
-              // Graceful fallback to text if logo fails to load
-              (e.target as HTMLElement).style.display = "none";
-            }}
-          />
-          <span className="text-xs font-bold tracking-[0.3em] uppercase text-cyan-400/80 drop-shadow-[0_0_8px_rgba(6,182,212,0.3)]">
-            Game Portal
-          </span>
-        </motion.div> */}
-
         {/* ── CENTRAL ENGAGING ANIMATION (PORTAL GATE & GAMEPAD) ── */}
         <div className="relative w-44 h-44 flex items-center justify-center">
           {/* Neon Portal Rings */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="absolute w-36 h-36 rounded-full border border-dashed border-[#FFCA20]/40 shadow-[0_0_15px_rgba(255,202,32,0.25)]"
+          <div
+            className="absolute w-36 h-36 rounded-full border border-dashed border-[#FFCA20]/40 shadow-[0_0_15px_rgba(255,202,32,0.25)] animate-[spin_10s_linear_infinite]"
           />
-          <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            className="absolute w-32 h-32 rounded-full border border-double border-[#DFA208]/30 shadow-[0_0_12px_rgba(223,162,8,0.15)]"
+          <div
+            className="absolute w-32 h-32 rounded-full border border-double border-[#DFA208]/30 shadow-[0_0_12px_rgba(223,162,8,0.15)] animate-[spin_15s_linear_infinite_reverse]"
           />
-          <motion.div
-            animate={{ scale: [0.9, 1.1, 0.9] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute w-24 h-24 rounded-full bg-[#FFCA20]/5 blur-[15px] pointer-events-none"
+          <div
+            className="absolute w-24 h-24 rounded-full bg-[#FFCA20]/10 animate-pulse pointer-events-none"
           />
 
-          {/* Central Pulsing Game Controller SVG */}
-          <motion.div
-            animate={{
-              y: [0, -6, 0],
-              rotate: [0, 1.5, -1.5, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="relative z-20 flex items-center justify-center"
-          >
+          {/* Central Game Controller SVG */}
+          <div className="relative z-20 flex items-center justify-center animate-bounce [animation-duration:3s]">
             <svg
               viewBox="0 0 100 70"
               className="w-24 h-18 filter drop-shadow-[0_0_15px_rgba(255,202,32,0.5)]"
@@ -274,30 +221,12 @@ export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean 
                 </linearGradient>
               </defs>
             </svg>
-          </motion.div>
+          </div>
 
           {/* ── FLOATING GEMS & ITEMS ── */}
           {/* Gold Coin */}
-          <motion.div
-            animate={{
-              y: [0, -10, 0],
-              x: [0, 4, 0],
-              rotateY: [0, 360],
-            }}
-            transition={{
-              duration: 3.8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute top-2 left-2 z-30"
-          >
+          <div className="absolute top-2 left-2 z-30 animate-bounce [animation-duration:3.8s]">
             {!coinError ? (
-              // <img
-              //   src="/assets/images/img/gold-coin.png"
-              //   alt="Gold Coin"
-              //   className="w-8 h-8 object-contain filter drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]"
-              //   onError={() => setCoinError(true)}
-              // />
               <Coins className="w-8 h-8 text-brand-gold-100 dark:text-brand-yellow-100 shrink-0" />
             ) : (
               // Styled Coin Fallback SVG
@@ -307,30 +236,11 @@ export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean 
                 <text x="12" y="15" fill="#fff" fontSize="10" fontWeight="bold" textAnchor="middle">C</text>
               </svg>
             )}
-          </motion.div>
+          </div>
 
           {/* Diamond */}
-          <motion.div
-            animate={{
-              y: [0, 8, 0],
-              x: [0, -4, 0],
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 3.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 0.4,
-            }}
-            className="absolute bottom-2 right-2 z-30"
-          >
+          <div className="absolute bottom-2 right-2 z-30 animate-bounce [animation-duration:3.2s] [animation-delay:400ms]">
             {!diamondError ? (
-              // <img
-              //   src="/assets/images/giftkarte.png"
-              //   alt="Voucher"
-              //   className="w-10 h-10 object-contain filter drop-shadow-[0_0_10px_rgba(6,182,212,0.7)]"
-              //   onError={() => setDiamondError(true)}
-              // />
               <Gift className="w-8 h-8 text-brand-gold-100 dark:text-brand-yellow-100 shrink-0" />
             ) : (
               // Styled Voucher Fallback SVG
@@ -339,30 +249,11 @@ export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean 
                 <path d="M12 6v12M2 12h20" stroke="#fff" strokeWidth="1" strokeDasharray="2" />
               </svg>
             )}
-          </motion.div>
+          </div>
 
           {/* Trophy */}
-          <motion.div
-            animate={{
-              y: [0, -8, 0],
-              x: [0, -3, 0],
-              scale: [1, 1.05, 1],
-            }}
-            transition={{
-              duration: 4.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 0.8,
-            }}
-            className="absolute top-4 right-2 z-30"
-          >
+          <div className="absolute top-4 right-2 z-30 animate-bounce [animation-duration:4.2s] [animation-delay:800ms]">
             {!trophyError ? (
-              // <img
-              //   src="/assets/images/img/trophy.png"
-              //   alt="Trophy"
-              //   className="w-8 h-8 object-contain filter drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]"
-              //   onError={() => setTrophyError(true)}
-              // />
               <Trophy className="w-8 h-8 text-brand-gold-100 dark:text-brand-yellow-100 shrink-0" />
             ) : (
               // Styled Trophy Fallback SVG
@@ -372,44 +263,25 @@ export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean 
                 <path d="M4 4H2v3c0 2 2 3 4 3h1V4zM20 4h2v3c0 2-2 3-4 3h-1V4z" fill="#f59e0b" />
               </svg>
             )}
-          </motion.div>
+          </div>
 
           {/* Talktime (Phone) */}
-          <motion.div
-            animate={{
-              y: [0, 8, 0],
-              x: [0, 3, 0],
-              scale: [1, 1.05, 1],
-            }}
-            transition={{
-              duration: 3.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1.2,
-            }}
-            className="absolute bottom-4 left-4 z-30"
-          >
+          <div className="absolute bottom-4 left-4 z-30 animate-bounce [animation-duration:3.5s] [animation-delay:1200ms]">
             <TopupIcon className="w-8 h-8 text-[#FFCA20] filter drop-shadow-[0_0_8px_rgba(255,202,32,0.6)]" />
-          </motion.div>
+          </div>
         </div>
 
         {/* ── DYNAMIC STATUS PHRASES ── */}
         <div className="relative h-12 flex items-center justify-center w-full mt-4">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={index}
-              initial={{ y: 12, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -12, opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className={`text-base font-semibold ${isOverlay ? "text-white" : ""}`}
-              style={{
-                textShadow: "0 0 12px rgba(255,202,32,0.35)",
-              }}
-            >
-              {phrases[index]}
-            </motion.p>
-          </AnimatePresence>
+          <p
+            key={index}
+            className={`text-base font-semibold transition-opacity duration-300 ${isOverlay ? "text-white" : ""}`}
+            style={{
+              textShadow: "0 0 12px rgba(255,202,32,0.35)",
+            }}
+          >
+            {phrases[index]}
+          </p>
         </div>
 
         {/* ── PREMIUM XP LEVELING PROGRESS BAR ── */}
@@ -418,15 +290,10 @@ export default function GameLoader({ isOverlay = false }: { isOverlay?: boolean 
             className="w-full h-1.5 rounded-full overflow-hidden border border-brand-yellow-100/25 p-[1px] shadow-[0_0_10px_rgba(255,202,32,0.1)]"
             style={{ backgroundColor: "var(--loader-track-bg)" }}
           >
-            <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-[#FFCA20] via-[#E6B53A] to-[#DFA208]"
-              animate={{ x: ["-100%", "100%"] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            <div
+              className="h-full w-2/3 rounded-full bg-gradient-to-r from-[#FFCA20] via-[#E6B53A] to-[#DFA208] animate-shimmer"
             />
           </div>
-          {/* <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-cyan-400/60">
-            XP LOADING...
-          </span> */}
         </div>
       </div>
     </div>

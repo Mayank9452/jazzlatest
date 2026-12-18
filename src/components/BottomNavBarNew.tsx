@@ -343,7 +343,7 @@ const VOUCHER_IMAGES_DARK = [
 ]
 
 const VOUCHER_IMAGES_LIGHT = [
-    "/assets/images/giftkarte.png"
+    "/assets/images/giftkarte.webp"
 ]
 
 type BottomNavBarProps = {
@@ -370,11 +370,11 @@ export function BottomNavBarNew({
     type DisplayState = 'icon' | 'text' | 'Voucher';
     const [currentState, setCurrentState] = React.useState<DisplayState>('icon');
     const [currentVoucher, setCurrentVoucher] = React.useState<string>(
-        isDark ? '/assets/images/giftkarte.png' : '/assets/images/giftkarte.webp'
+        '/assets/images/giftkarte.webp'
     );
 
     React.useEffect(() => {
-        setCurrentVoucher(isDark ? '/assets/images/giftkarte.png' : '/assets/images/giftkarte.webp');
+        setCurrentVoucher('/assets/images/giftkarte.webp');
     }, [isDark]);
 
     React.useEffect(() => {

@@ -185,11 +185,11 @@ const HeroSliderTwoNewTesting: React.FC<HeroSliderTwoProps> = ({ heroGames, onCo
                                                 }}
                                             >
                                                 {/* Game Banner Image */}
-                                                <div className="relative w-full rounded-[18px] overflow-hidden shadow-sm">
+                                                <div className="relative w-full aspect-video rounded-[18px] overflow-hidden shadow-sm">
                                                     <img
                                                         src={getGameImage(game?.tournament_name, game?.tournament_game_image)}
                                                         alt={game?.tournament_name}
-                                                        loading="eager"
+                                                        loading="lazy"
                                                         // @ts-ignore
                                                         fetchPriority="high"
                                                         decoding="async"

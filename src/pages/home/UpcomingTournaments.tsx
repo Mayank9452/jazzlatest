@@ -267,7 +267,7 @@ const UpcomingTournaments: React.FC<UpcomingTournamentsProps> = ({
 
     const displayTournaments = (upcomingTournaments && upcomingTournaments.length > 0)
         ? upcomingTournaments
-        : STATIC_UPCOMING_TOURNAMENTS;
+        : [];
 
     const handleTournamentClick = (game: UpcomingTournament) => {
         const tournamentId = game?.tournament_id;
@@ -324,7 +324,7 @@ const UpcomingTournaments: React.FC<UpcomingTournamentsProps> = ({
                                 <img
                                     src={imageUrl}
                                     alt={tournament?.tournament_name || "Upcoming Tournament"}
-                                    loading="eager"
+                                    loading="lazy"
                                     decoding="async"
                                     className="w-full h-full object-cover rounded-[1.75rem] transition-transform duration-500 group-hover:scale-110"
                                     onError={(e) => {

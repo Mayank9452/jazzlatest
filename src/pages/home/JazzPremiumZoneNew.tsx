@@ -211,7 +211,7 @@ const JazzPremiumZoneNew: React.FC<JazzPremiumZoneNewProps> = ({
                     <img
                       src={portraitImageUrl}
                       alt={game?.tournament_name || "Jazz Premium Tournament"}
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       className="relative z-10 w-full h-full object-contain transition-transform duration-500 hover:scale-105"
                       style={{
@@ -253,6 +253,8 @@ const JazzPremiumZoneNew: React.FC<JazzPremiumZoneNewProps> = ({
                       <img
                         src="/assets/images/jazz-cash.png"
                         alt="JazzCash"
+                        loading="lazy"
+                        decoding="async"
                         className="h-4 w-auto object-cover shrink-0"
                       />
                       <span>users</span>

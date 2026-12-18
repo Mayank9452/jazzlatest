@@ -1,9 +1,7 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import { useAppSelector } from "@/app/hooks";
-// import Home from "@/pages/home/index";
+import { useSearchParams } from "react-router-dom";
 import Home from "@/pages/home/index";
-
-
 
 const GamesPage = lazy(() => import("@/components/GamesPageNew"));
 const GamesPageNewTesting = lazy(() => import("@/components/GamesPageNewTesting"));
@@ -15,6 +13,9 @@ const PrivacyPolicyPageNew = lazy(() => import("@/components/PrivacyPolicyPageNe
 const TournamentHistory = lazy(() => import("@/components/TournamentHistory"));
 const ViewAllGames = lazy(() => import("@/components/ViewAllGamesNew"));
 const LeaderboardJazzStatic = lazy(() => import("@/components/LeaderboardJazzStatic"));
+const SpinWheelUpdatedVoucher3 = lazy(() => import("@/components/SpinWheelUpdatedVoucher3"));
+const HeroTournamentPageStatic = lazy(() => import("@/components/HeroTournamentPageStatic"));
+const TargetInfoPage = lazy(() => import("@/components/TargetInfoPage"));
 
 
 const SPECIFIC_USER_PHONE = "959729081679";
@@ -34,13 +35,6 @@ const UserSpecificRoute = ({
   }
   return <OriginalComponent />;
 };
-
-
-import { useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
-import SpinWheelUpdatedVoucher3 from "@/components/SpinWheelUpdatedVoucher3";
-import HeroTournamentPageStatic from "@/components/HeroTournamentPageStatic";
-const TargetInfoPage = lazy(() => import("@/components/TargetInfoPage"));
 
 const UserIdHandler = () => {
   const [searchParams] = useSearchParams();

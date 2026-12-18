@@ -121,6 +121,9 @@ export function TopBarUpdatedNew() {
                             <img
                                 src={isDark ? "/assets/images/gamenow.png" : "/assets/images/gamenow-logo.png"}
                                 alt="GameNow Logo"
+                                width={75}
+                                height={32}
+                                decoding="async"
                                 className="w-[75px] object-contain transition-transform duration-300 hover:scale-105"
                             />
                         </Link>
@@ -161,7 +164,7 @@ export function TopBarUpdatedNew() {
                             className="w-12 h-12 cursor-pointer active:scale-95 transition-all shrink-0"
                             title="My Account"
                         >
-                            <img src={`/assets/users/${avatar}`} alt="Avatar" className="w-full h-full object-contain" />
+                            <img src={`/assets/users/${avatar}`} alt="Avatar" width={48} height={48} decoding="async" className="w-full h-full object-contain" />
                         </button>
                     </div>
                 </div>

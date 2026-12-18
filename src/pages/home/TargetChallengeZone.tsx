@@ -45,197 +45,6 @@ const getTargetGameImage = (game: TargetGame) => {
     return "/assets/images/5fruit/285-380-1.png";
 };
 
-const STATIC_TARGET_GAMES: TargetGame[] = [
-    {
-        id: "1",
-        name: "5 Fruit",
-        image: "/assets/images/5fruit/285-380-1.png",
-        target: "30000",
-        prize: "100000 Coins",
-    },
-    {
-        id: "2",
-        name: "Color Up",
-        image: "/assets/images/Color Up/285-380.png",
-        target: "25000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "3",
-        name: "Pistol Bottles",
-        image: "/assets/images/Pistol Bottles/285-380.png",
-        target: "45000",
-        prize: "Rs 100000 Topup",
-    },
-    {
-        id: "4",
-        name: "Smart Surfer",
-        image: "/assets/images/smartsurfer/285-380.webp",
-        target: "35000",
-        prize: "100000 Coins",
-    },
-    {
-        id: "5",
-        name: "Alien Galaxy War",
-        image: "/assets/images/aliengalaxywar/Alien Galaxy.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "6",
-        name: "Alien Galaxy War",
-        image: "/assets/images/SnakeColorBreak/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "7",
-        name: "Air Warfare",
-        image: "/assets/images/Air Warfare/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "8",
-        name: "2 cars",
-        image: "/assets/images/2cars/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "9",
-        name: "Jago",
-        image: "/assets/images/Jago/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "10",
-        name: "Gogi Adventure",
-        image: "/assets/images/Gogi Adventure/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "11",
-        name: "KnifeNinja",
-        image: "/assets/images/KnifeNinja/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "12",
-        name: "NinjaDragon",
-        image: "/assets/images/NinjaDragon/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "13",
-        name: "Traffic",
-        image: "/assets/images/Traffic/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "14",
-        name: "Barbarian",
-        image: "/assets/images/Barbarian/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "15",
-        name: "Samurai Panda",
-        image: "/assets/images/Samurai Panda/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "16",
-        name: "Swing Robber",
-        image: "/assets/images/Swing Robber/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "17",
-        name: "Chase Racing",
-        image: "/assets/images/Chase Racing/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "18",
-        name: "Box Tower",
-        image: "/assets/images/Box Tower/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "19",
-        name: "2Cars Adventures",
-        image: "/assets/images/2Cars Adventures/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "20",
-        name: "Tiny Defender",
-        image: "/assets/images/Tiny Defender/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "21",
-        name: "Tropical Slasher",
-        image: "/assets/images/Tropical Slasher/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "22",
-        name: "TurnOn",
-        image: "/assets/images/TurnOn/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "23",
-        name: "Halloween Bubble",
-        image: "/assets/images/Halloween Bubble/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "24",
-        name: "Leap and Jump",
-        image: "/assets/images/Leap and Jump/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "25",
-        name: "Dunk Ball",
-        image: "/assets/images/Dunk Ball/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "26",
-        name: "Cube Dash",
-        image: "/assets/images/Cube Dash/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-    {
-        id: "27",
-        name: "Friends Cricket",
-        image: "/assets/images/Friends Cricket/285-380.png",
-        target: "40000",
-        prize: "Rs 100000 Giftkarte",
-    },
-];
 
 export const TargetChallengeZone: React.FC = () => {
     const dispatch = useAppDispatch();
@@ -252,7 +61,7 @@ export const TargetChallengeZone: React.FC = () => {
     const apiTargets: TargetGame[] = Array.isArray(playerTargetsData?.userTargets)
         ? playerTargetsData.userTargets
         : [];
-    const displayGames = apiTargets.length > 0 ? apiTargets : STATIC_TARGET_GAMES;
+    const displayGames = apiTargets.length > 0 ? apiTargets : [];
 
     const handlePlayClick = (game?: TargetGame) => {
         const gameId = game?.game_id || game?.id;
@@ -346,7 +155,7 @@ export const TargetChallengeZone: React.FC = () => {
                                         <div className="relative w-full aspect-[285/380] rounded-xl overflow-visible z-10">
                                             <img
                                                 src={imageUrl}
-                                                loading="eager"
+                                                loading="lazy"
                                                 decoding="async"
                                                 className="w-full h-full rounded-lg block object-cover transition-transform duration-500 group-hover:scale-105"
                                                 style={{

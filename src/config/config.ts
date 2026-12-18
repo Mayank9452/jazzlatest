@@ -1,7 +1,10 @@
 const logoHigh = "/assets/images/logo-high.png";
 const logoLow = "/assets/images/logo.png";
 const logo = "/assets/images/logo.png";
-const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/+$/, "");
+const DEFAULT_BACKEND_URL = "https://jazzgplapi.gamenow.com.pk";
+const DEFAULT_IGPL_BASE_URL = "https://games.igpl.pro/xml-api/gpl/apis";
+
+const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || DEFAULT_BACKEND_URL).replace(/\/+$/, "");
 const API_URL = BACKEND_URL ? `${BACKEND_URL}/` : "/";
 const OTHER_API_URL = import.meta.env.VITE_OTHER_API_URL || API_URL;
 
@@ -61,7 +64,7 @@ const storage = {
 // ================= JAZZ PORTAL (NEW) =================
 const JAZZ_BASE_URL = (import.meta.env.VITE_JAZZ_BASE_URL || BACKEND_URL).replace(/\/+$/, "");
 const SITE_API_V1_BASE_URL = `${JAZZ_BASE_URL}/SiteAPI_V1`;
-const IGPL_BASE_URL = (import.meta.env.VITE_IGPL_BASE_URL || "").replace(/\/+$/, "");
+const IGPL_BASE_URL = (import.meta.env.VITE_IGPL_BASE_URL || DEFAULT_IGPL_BASE_URL).replace(/\/+$/, "");
 const IGPL_USERNAME = import.meta.env.VITE_IGPL_USERNAME || "";
 const IGPL_PASSWORD = import.meta.env.VITE_IGPL_PASSWORD || "";
 const IGPL_AUTH_HEADER =

@@ -1,5 +1,20 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    {
+      "source": "/SiteAPI_V1/:path*",
+      "destination": "https://jazzgplapi.gamenow.com.pk/SiteAPI_V1/:path*"
+    },
+    {
+      "source": "/apis/:path*",
+      "destination": "https://jazzgplapi.gamenow.com.pk/apis/:path*"
+    },
+    {
+      "source": "/site/:path*",
+      "destination": "https://jazzgplapi.gamenow.com.pk/site/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
   ]
 }

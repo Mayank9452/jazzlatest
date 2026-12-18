@@ -1,28 +1,27 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
-import { fetchJazzHomeDataThunk, fetchJazzInstantGamesThunk } from "@/features/jazzHome/jazzHomeSlice";
+import { fetchJazzHomeDataThunk } from "@/features/jazzHome/jazzHomeSlice";
 import { fetchJazzLiveTournamentThunk } from "@/features/jazzTournament/jazzTournamentSlice";
 import { fetchJazzSpinWinInfoThunk, fetchJazzSpinJSONThunk } from "@/features/jazzSpinWin/jazzSpinWinSlice";
 import { Link, useNavigate } from "react-router-dom";
-import { Trophy, Calendar, Flame, Zap, Gamepad2, Star, Target, Swords, Car, Clock, ShieldAlert, Compass, Gift } from "lucide-react";
+import { Trophy, Calendar, Star, Target, Clock } from "lucide-react";
 import { useTheme } from "next-themes";
 import TargetChallengeZone from "./TargetChallengeZone";
 import DailyTournamentMixedTesting from "./DailyTournamentMixedTesting";
 import WeeklyTournamentTestingV2 from "./WeeklyTournamentTestingV2";
 import UpcomingTournaments from "./UpcomingTournaments";
-import PopupBannerUpdated from "@/components/PopupBannerUpdated";
-import { DailyLoginBannerCard } from "@/components/DailyLoginBonusPopup";
-import PopupSpinWheel from "@/components/PopupSpinWheel";
-import { DailyLoginBonusPopupOld } from "@/components/DailyLoginBonusPopupOld";
 import { TopBarUpdatedNew } from "@/components/TopBarUpdatedNew";
 import { BottomNavBarNew } from "@/components/BottomNavBarNew";
-import LowBalancePopup from "@/components/LowBalancePopup";
-import SpinUsedPopup from "@/components/SpinUsedPopup";
-import HeroSliderTwoNewTesting2 from "./HeroSliderTwoNewTesting2";
-import JazzPremiumZone2 from "./JazzPremiumZone2";
 import HeroSliderTwoNewTesting from "./HeroSliderTwoNewTesting";
-import JazzPremiumZone from "./JazzPremiumZone";
-import JazzPremiumZoneNew from "./JazzPremiumZoneNew";
+
+const PopupBannerUpdated = lazy(() => import("@/components/PopupBannerUpdated"));
+const PopupSpinWheel = lazy(() => import("@/components/PopupSpinWheel"));
+const DailyLoginBonusPopupOld = lazy(() =>
+  import("@/components/DailyLoginBonusPopupOld").then((m) => ({ default: m.DailyLoginBonusPopupOld }))
+);
+const SpinUsedPopup = lazy(() => import("@/components/SpinUsedPopup"));
+const JazzPremiumZone = lazy(() => import("./JazzPremiumZone"));
+const JazzPremiumZoneNew = lazy(() => import("./JazzPremiumZoneNew"));
 
 /* ─── Instant Image Cache Warmer & Preloader ─────────────────────────────── */
 
@@ -433,9 +432,11 @@ const SpinWinBanner: React.FC<{
         <img
           src="/assets/images/spinbanner.jpg"
           alt="Spin and Win"
-          loading="eager"
+          loading="lazy"
           decoding="async"
-          className="w-full h-full rounded-lg transition-transform duration-500 group-hover:scale-105"
+          width={640}
+          height={200}
+          className="w-full h-auto rounded-lg transition-transform duration-500 group-hover:scale-105"
         />
       </div>
     </div>
@@ -1013,9 +1014,9 @@ const CategoryNavigationIcon = () => {
               onClick={() => handleCategoryClick(cat.id, cat.label)}
               className="flex flex-col items-center gap-1 cursor-pointer transition-transform duration-200 active:scale-95"
             >
-              {/* Glassmorphic Square Container */}
+              {/* Solid Yellow Square Container */}
               <div
-                className="w-[64px] h-[64px] rounded-lg flex items-center justify-center border-2 backdrop-blur-[12px] transition-all duration-300 bg-brand-yellow-100 border-brand-black-100 dark:border-white shadow-[0_6px_15px_rgba(255,202,32,0.25)] hover:scale-105"
+                className="w-[64px] h-[64px] rounded-lg flex items-center justify-center border-2 transition-transform duration-300 bg-brand-yellow-100 border-brand-black-100 dark:border-white shadow-[0_6px_15px_rgba(255,202,32,0.25)] hover:scale-105"
               >
                 {getCategoryIcon(cat.id, "w-12 h-12 transition-transform duration-300")}
               </div>
@@ -1150,6 +1151,84 @@ const RecentResults: React.FC = () => {
   );
 };
 
+/* ─── Home Section Wrappers (Isolate 1s countdown re-renders) ────────────── */
+
+const CountdownPill: React.FC<{ countdown: string }> = ({ countdown }) => {
+  if (!countdown) return null;
+  return (
+    <div className="theme-pill-badge flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold tracking-tight shadow-sm whitespace-nowrap">
+      <Clock className="h-3.5 w-3.5 shrink-0" />
+      {countdown.includes(":") ? (
+        <span className="flex items-center gap-[2px]">
+          {countdown.split(":").map((part, idx, arr) => (
+            <span key={idx} className="flex items-center gap-[2px]">
+              <span>{part}</span>
+              {idx < arr.length - 1 && <span className="opacity-40">:</span>}
+            </span>
+          ))}
+        </span>
+      ) : (
+        <span>{countdown}</span>
+      )}
+    </div>
+  );
+};
+
+const VipTournamentSection: React.FC<{
+  heroGames: any[];
+  onTournamentClick: (tournament: any, extraState?: any) => void;
+}> = memo(({ heroGames, onTournamentClick }) => {
+  const [vipCountdown, setVipCountdown] = useState("");
+  return (
+    <Section>
+      <SectionHeader
+        title="VIP Tournament"
+        icon={<Trophy size={15} className="text-brand-gold-100 dark:text-brand-yellow-100 fill-brand-gold-100/10 dark:fill-brand-yellow-100/10" />}
+        accent="purple"
+        extra={<CountdownPill countdown={vipCountdown} />}
+      />
+      <HeroSliderTwoNewTesting
+        heroGames={heroGames}
+        onCountdownChange={setVipCountdown}
+        onTournamentClick={onTournamentClick}
+      />
+    </Section>
+  );
+});
+
+const PremiumZoneSection: React.FC<{
+  premiumZoneTournaments: any[];
+  showNewPremiumZone: boolean;
+  onTournamentClick: (tournament: any, extraState?: any) => void;
+}> = memo(({ premiumZoneTournaments, showNewPremiumZone, onTournamentClick }) => {
+  const [premiumCountdown, setPremiumCountdown] = useState("");
+  return (
+    <Section>
+      <SectionHeader
+        title="Jazz Premium zone"
+        icon={<Star size={15} className="text-brand-gold-100 dark:text-brand-yellow-100 fill-brand-gold-100/10 dark:fill-brand-yellow-100/10" />}
+        accent="purple"
+        extra={<CountdownPill countdown={premiumCountdown} />}
+      />
+      <Suspense fallback={<SkeletonPulse className="h-56 w-full rounded-2xl" />}>
+        {showNewPremiumZone ? (
+          <JazzPremiumZoneNew
+            premiumZoneTournaments={premiumZoneTournaments}
+            onCountdownChange={setPremiumCountdown}
+            onTournamentClick={onTournamentClick}
+          />
+        ) : (
+          <JazzPremiumZone
+            premiumZoneTournaments={premiumZoneTournaments}
+            onCountdownChange={setPremiumCountdown}
+            onTournamentClick={onTournamentClick}
+          />
+        )}
+      </Suspense>
+    </Section>
+  );
+});
+
 /* ─── Home ────────────────────────────────────────────────────────────────── */
 
 const Home = () => {
@@ -1157,8 +1236,6 @@ const Home = () => {
   const navigate = useNavigate();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
-  const [vipCountdown, setVipCountdown] = useState<string>("");
-  const [premiumCountdown, setPremiumCountdown] = useState<string>("");
   const [showPopupBanner, setShowPopupBanner] = useState(false);
   const [showSpinWheelPopup, setShowSpinWheelPopup] = useState(false);
   const [showLowBalancePopup, setShowLowBalancePopup] = useState(false);
@@ -1176,7 +1253,7 @@ const Home = () => {
     [spinWinInfo]
   );
 
-  const handleTournamentClick = (tournament: any, extraState: any = {}) => {
+  const handleTournamentClick = useCallback((tournament: any, extraState: any = {}) => {
     const tournamentId = tournament?.tournament_id || tournament?.id;
     if (tournamentId) {
       dispatch(fetchJazzLiveTournamentThunk(tournamentId));
@@ -1189,7 +1266,7 @@ const Home = () => {
         ...extraState,
       },
     });
-  };
+  }, [dispatch, navigate]);
 
   useEffect(() => {
     if (hasInitializedWelcomeRef.current) return;
@@ -1421,78 +1498,17 @@ const Home = () => {
         <div className="relative z-10">
           <div className="px-1 pt-1 space-y-4">
             {/* VIP Tournament */}
-            <Section>
-              <SectionHeader
-                title="VIP Tournament"
-                icon={<Trophy size={15} className="text-brand-gold-100 dark:text-brand-yellow-100 fill-brand-gold-100/10 dark:fill-brand-yellow-100/10" />}
-                accent="purple"
-                extra={
-                  vipCountdown && (
-                    <div className="theme-pill-badge flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold tracking-tight shadow-sm whitespace-nowrap">
-                      <Clock className="h-3.5 w-3.5 shrink-0" />
-                      {vipCountdown.includes(":") ? (
-                        <span className="flex items-center gap-[2px]">
-                          {vipCountdown.split(":").map((part, idx, arr) => (
-                            <span key={idx} className="flex items-center gap-[2px]">
-                              <span>{part}</span>
-                              {idx < arr.length - 1 && <span className="opacity-40">:</span>}
-                            </span>
-                          ))}
-                        </span>
-                      ) : (
-                        <span>{vipCountdown}</span>
-                      )}
-                    </div>
-                  )
-                }
-              />
-              <HeroSliderTwoNewTesting
-                heroGames={heroGames}
-                onCountdownChange={setVipCountdown}
-                onTournamentClick={handleTournamentClick}
-              />
-            </Section>
+            <VipTournamentSection
+              heroGames={heroGames}
+              onTournamentClick={handleTournamentClick}
+            />
 
             {/* Jazz Premium zone */}
-            <Section>
-              <SectionHeader
-                title="Jazz Premium zone"
-                icon={<Star size={15} className="text-brand-gold-100 dark:text-brand-yellow-100 fill-brand-gold-100/10 dark:fill-brand-yellow-100/10" />}
-                accent="purple"
-                extra={
-                  premiumCountdown && (
-                    <div className="theme-pill-badge flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-semibold shadow-sm whitespace-nowrap">
-                      <Clock className="h-3.5 w-3.5 shrink-0" />
-                      {premiumCountdown.includes(":") ? (
-                        <span className="flex items-center gap-[2px]">
-                          {premiumCountdown.split(":").map((part, idx, arr) => (
-                            <span key={idx} className="flex items-center gap-[2px]">
-                              <span>{part}</span>
-                              {idx < arr.length - 1 && <span className="opacity-40">:</span>}
-                            </span>
-                          ))}
-                        </span>
-                      ) : (
-                        <span>{premiumCountdown}</span>
-                      )}
-                    </div>
-                  )
-                }
-              />
-              {showNewPremiumZone ? (
-                <JazzPremiumZoneNew
-                  premiumZoneTournaments={premiumZoneTournaments}
-                  onCountdownChange={setPremiumCountdown}
-                  onTournamentClick={handleTournamentClick}
-                />
-              ) : (
-                <JazzPremiumZone
-                  premiumZoneTournaments={premiumZoneTournaments}
-                  onCountdownChange={setPremiumCountdown}
-                  onTournamentClick={handleTournamentClick}
-                />
-              )}
-            </Section>
+            <PremiumZoneSection
+              premiumZoneTournaments={premiumZoneTournaments}
+              showNewPremiumZone={showNewPremiumZone}
+              onTournamentClick={handleTournamentClick}
+            />
 
             {shuffledSections.map((item) => item.element)}
           </div>
@@ -1500,46 +1516,56 @@ const Home = () => {
       </div>
 
       <BottomNavBarNew />
-      <DailyLoginBonusPopupOld
-        isOpen={showDailyLoginPopup}
-        onClose={() => setShowDailyLoginPopup(false)}
-      />
+      {showDailyLoginPopup && (
+        <Suspense fallback={null}>
+          <DailyLoginBonusPopupOld
+            isOpen={showDailyLoginPopup}
+            onClose={() => setShowDailyLoginPopup(false)}
+          />
+        </Suspense>
+      )}
 
       {/* 1st: Popup Banner */}
       {showPopupBanner && (
-        <PopupBannerUpdated
-          onClose={() => {
-            setShowPopupBanner(false);
-            const hasShownSpinPopup = sessionStorage.getItem("hasShownSpinWheelPopup");
-            if (hasShownSpinPopup) {
-              sessionStorage.setItem("hasShownWelcomePopups", "true");
-              setShowLowBalancePopup(true);
-              return;
-            }
-            if (infoStatus === "loading" || infoStatus === "idle") {
-              setWaitingSpinCheck(true);
-            } else if (isEligibleForTodaySpin) {
-              sessionStorage.setItem("hasShownSpinWheelPopup", "true");
-              sessionStorage.setItem("hasShownWelcomePopups", "true");
-              setShowSpinWheelPopup(true);
-            } else {
-              sessionStorage.setItem("hasShownWelcomePopups", "true");
-              setShowLowBalancePopup(true);
-            }
-          }}
-        />
+        <Suspense fallback={null}>
+          <PopupBannerUpdated
+            onClose={() => {
+              setShowPopupBanner(false);
+              const hasShownSpinPopup = sessionStorage.getItem("hasShownSpinWheelPopup");
+              if (hasShownSpinPopup) {
+                sessionStorage.setItem("hasShownWelcomePopups", "true");
+                setShowLowBalancePopup(true);
+                return;
+              }
+              if (infoStatus === "loading" || infoStatus === "idle") {
+                setWaitingSpinCheck(true);
+              } else if (isEligibleForTodaySpin) {
+                sessionStorage.setItem("hasShownSpinWheelPopup", "true");
+                sessionStorage.setItem("hasShownWelcomePopups", "true");
+                setShowSpinWheelPopup(true);
+              } else {
+                sessionStorage.setItem("hasShownWelcomePopups", "true");
+                setShowLowBalancePopup(true);
+              }
+            }}
+          />
+        </Suspense>
       )}
 
       {/* 2nd: Redeem Spin Wheel Popup */}
-      <PopupSpinWheel
-        isShow={showSpinWheelPopup}
-        onClose={() => {
-          setShowSpinWheelPopup(false);
-          setShowLowBalancePopup(true);
-          sessionStorage.setItem("hasShownSpinWheelPopup", "true");
-          sessionStorage.setItem("hasShownWelcomePopups", "true");
-        }}
-      />
+      {showSpinWheelPopup && (
+        <Suspense fallback={null}>
+          <PopupSpinWheel
+            isShow={showSpinWheelPopup}
+            onClose={() => {
+              setShowSpinWheelPopup(false);
+              setShowLowBalancePopup(true);
+              sessionStorage.setItem("hasShownSpinWheelPopup", "true");
+              sessionStorage.setItem("hasShownWelcomePopups", "true");
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* 3rd: Low Balance Popup */}
       {/* <LowBalancePopup
@@ -1548,11 +1574,15 @@ const Home = () => {
       /> */}
 
       {/* Spin Already Used Today Popup */}
-      <SpinUsedPopup
-        isOpen={showSpinUsedPopup}
-        message={spinUsedMessage}
-        onClose={() => setShowSpinUsedPopup(false)}
-      />
+      {showSpinUsedPopup && (
+        <Suspense fallback={null}>
+          <SpinUsedPopup
+            isOpen={showSpinUsedPopup}
+            message={spinUsedMessage}
+            onClose={() => setShowSpinUsedPopup(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 };
