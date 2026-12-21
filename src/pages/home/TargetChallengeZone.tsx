@@ -63,6 +63,10 @@ export const TargetChallengeZone: React.FC = () => {
         : [];
     const displayGames = apiTargets.length > 0 ? apiTargets : [];
 
+    if (displayGames.length === 0) {
+        return null;
+    }
+
     const handlePlayClick = (game?: TargetGame) => {
         const gameId = game?.game_id || game?.id;
         if (gameId) {

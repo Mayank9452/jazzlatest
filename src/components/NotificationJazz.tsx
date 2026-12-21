@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   LoaderPinwheel,
   User,
+  X,
 } from "lucide-react";
 import { TopBar } from "./TopBar";
 import { BottomNavBar } from "./BottomNavBar";
@@ -27,6 +28,12 @@ import {
 } from "@/features/jazzNotification/jazzNotificationSlice";
 import { BottomNavBarNew } from "./BottomNavBarNew";
 import { resolveUserAvatar } from "@/utils/userUtils";
+import { PopupCorners } from "./ui/PopupCorners";
+
+type ConfirmDeleteAction =
+  | { type: "single"; notifyId: string | number }
+  | { type: "all" }
+  | null;
 
 // Formatter for adding readable notification dates
 const formatNotificationDate = (dateString: string, t: any) => {
@@ -135,6 +142,7 @@ export default function NotificationJazz() {
   const loading = status === "loading" || deleteStatus === "loading" || clearStatus === "loading";
   const notificationPageData = notifications as any;
   const [activeTab, setActiveTab] = useState<"all" | "rewards" | "profile">("all");
+  const [confirmAction, setConfirmAction] = useState<ConfirmDeleteAction>(null);
 
   useEffect(() => {
     dispatch(fetchJazzNotificationsThunk());
@@ -148,6 +156,17 @@ export default function NotificationJazz() {
   const clearnotificationApi = async () => {
     await dispatch(clearJazzNotificationsThunk());
     dispatch(fetchJazzNotificationsThunk());
+  };
+
+  const handleConfirmDelete = async () => {
+    const action = confirmAction;
+    if (!action) return;
+    setConfirmAction(null);
+    if (action.type === "all") {
+      await clearnotificationApi();
+    } else {
+      await notificationDeleteApi(action.notifyId);
+    }
   };
 
   const getNotificationMeta = (title: string, description: string, isDark: boolean) => {
@@ -312,8 +331,9 @@ export default function NotificationJazz() {
           {notificationPageData?.list?.length > 0 && (
             <div className="flex justify-end mb-4">
               <button
-                onClick={clearnotificationApi}
-                className="theme-cta-btn px-3 py-2 rounded-xl flex items-center justify-center gap-1 text-base font-semibold shadow-md active:scale-90 transition-all shrink-0 pointer-events-auto"
+                type="button"
+                onClick={() => setConfirmAction({ type: "all" })}
+                className="theme-cta-btn px-3 py-2 rounded-xl flex items-center justify-center gap-1 text-base font-semibold shadow-md active:scale-90 transition-all shrink-0 pointer-events-auto cursor-pointer"
               >
                 {t?.clearAll || "Clear All"}
               </button>
@@ -426,7 +446,10 @@ export default function NotificationJazz() {
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            notificationDeleteApi(notification.notify_id ?? notification.id);
+                            setConfirmAction({
+                              type: "single",
+                              notifyId: notification.notify_id ?? notification.id,
+                            });
                           }}
                           className="theme-cta-btn absolute right-3 top-3 z-20 w-7 h-7 rounded-full shadow-md active:scale-90 transition-all flex items-center justify-center cursor-pointer"
                           title="Dismiss"
@@ -476,6 +499,72 @@ export default function NotificationJazz() {
       </div>
 
       <BottomNavBarNew />
+
+      {/* Confirmation Popup for Single Delete / Clear All */}
+      <AnimatePresence>
+        {confirmAction && (
+          <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setConfirmAction(null)}
+              className="theme-popup-backdrop absolute inset-0"
+            />
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.85, opacity: 0, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="theme-popup-card w-full max-w-sm rounded-[2.5rem] p-6 relative overflow-hidden z-10 flex flex-col items-center text-center"
+            >
+              <PopupCorners />
+
+              <button
+                type="button"
+                onClick={() => setConfirmAction(null)}
+                className="theme-popup-close absolute top-4 right-4 z-20 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="relative z-10 flex flex-col items-center w-full">
+                <Trash2 className="w-12 h-12 theme-accent-text mb-3" />
+
+                <h3 className="text-xl font-bold theme-accent-text leading-tight mb-3">
+                  {confirmAction.type === "all"
+                    ? "Clear All Notifications?"
+                    : "Delete Notification?"}
+                </h3>
+
+                <p className="text-sm theme-muted-text font-semibold leading-relaxed">
+                  {confirmAction.type === "all"
+                    ? "Are you sure you want to delete all notifications? This action cannot be undone."
+                    : "Are you sure you want to delete this notification?"}
+                </p>
+
+                <div className="mt-5 w-full flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmAction(null)}
+                    className="flex-1 py-3 rounded-2xl font-semibold text-base border border-white/25 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleConfirmDelete}
+                    className="theme-cta-btn flex-1 py-3 rounded-2xl font-semibold text-base active:scale-95 transition-all cursor-pointer"
+                  >
+                    Proceed
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {loading && <WaitLoader isOverlay />}
     </>

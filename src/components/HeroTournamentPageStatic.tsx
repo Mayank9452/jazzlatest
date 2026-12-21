@@ -363,7 +363,20 @@ const HeroTournamentPageStatic: React.FC = () => {
                             <img
                                 src={bannerImage}
                                 alt={gameTitle}
-                                className="object-cover"
+                                role={fromUpcoming ? undefined : "button"}
+                                tabIndex={fromUpcoming ? -1 : 0}
+                                onClick={() => {
+                                    if (!fromUpcoming) {
+                                        handlePlayLiveTournament();
+                                    }
+                                }}
+                                onKeyDown={(e) => {
+                                    if (!fromUpcoming && (e.key === "Enter" || e.key === " ")) {
+                                        e.preventDefault();
+                                        handlePlayLiveTournament();
+                                    }
+                                }}
+                                className={`object-cover ${fromUpcoming ? "cursor-not-allowed" : "cursor-pointer"}`}
                                 onError={(e) => {
                                     if (rawBannerImage && (e.target as HTMLImageElement).src !== rawBannerImage) {
                                         (e.target as HTMLImageElement).src = rawBannerImage;

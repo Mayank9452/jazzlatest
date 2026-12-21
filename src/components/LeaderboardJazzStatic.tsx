@@ -77,6 +77,54 @@ const LaurelBadge: React.FC<{ rankText: string; color?: string; size?: number; i
   );
 };
 
+// --- Podium Footer Details (keeps full MSISDN unobstructed & You badge below score) ---
+const PodiumPlayerDetails: React.FC<{
+  player: Player | null;
+  isFirst?: boolean;
+  isDarkTheme: boolean;
+}> = ({ player, isFirst = false, isDarkTheme }) => (
+  <>
+    <div className="mt-2.5 w-full px-0.5 text-center">
+      <span
+        className={`${isFirst ? "text-[12px] sm:text-[12.5px] font-black" : "text-[11px] sm:text-[12px] font-bold"} block leading-tight break-all ${player
+          ? isDarkTheme
+            ? "text-white"
+            : "text-slate-800"
+          : isDarkTheme
+            ? "text-white/40 italic"
+            : "text-slate-400 italic"
+          }`}
+      >
+        {player ? player.msisdn : "Awaiting Player"}
+      </span>
+    </div>
+    <div className="flex items-center justify-center gap-1 mt-0.5">
+      {player ? (
+        <span
+          className={`${isFirst ? "text-[13px]" : "text-[12.5px]"} font-black ${isDarkTheme ? "text-[#FFCA20]" : "text-[#dfa208]"
+            }`}
+        >
+          {formatScore(player.score)}
+        </span>
+      ) : (
+        <span
+          className={`text-[11px] font-semibold tracking-wide ${isDarkTheme ? "text-white/30" : "text-slate-400"
+            }`}
+        >
+          Unclaimed
+        </span>
+      )}
+    </div>
+    <div className="mt-1 min-h-[18px] flex items-center justify-center">
+      {player?.isCurrentUser && (
+        <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-[#FFCA20] text-black leading-none">
+          You
+        </span>
+      )}
+    </div>
+  </>
+);
+
 export const LeaderboardJazzStatic: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -142,7 +190,7 @@ export const LeaderboardJazzStatic: React.FC = () => {
       const rank = Number(p.rank || p.player_reward_rank || idx + 1);
       const rawScore = p.player_score ?? p.score ?? 0;
       const score = Number(String(rawScore).replace(/,/g, "")) || 0;
-      const msisdn = maskPhone(p.user_phone || p.msisdn || p.phone, p.user_name);
+      const msisdn = maskPhone(p.user_phone || p.msisdn || p.phone);
       const avatarUrl = getAvatarUrl(p.user_image || p.avatarUrl, idx);
       const isCurrentUser =
         String(p.user_id) === String(currentUserId) ||
@@ -210,7 +258,7 @@ export const LeaderboardJazzStatic: React.FC = () => {
 
       {/* Root viewport container supporting dark and light theme styles dynamically */}
       <div
-        className="theme-page flex flex-col max-w-[480px] mx-auto min-h-screen w-full border-x shadow-2xl relative overflow-hidden selection:bg-brand-yellow-100/25"
+        className="theme-page flex flex-col max-w-[480px] mx-auto min-h-[calc(100vh-60px)] w-full border-x shadow-2xl relative overflow-x-hidden pb-6 selection:bg-brand-yellow-100/25"
         style={{ borderColor: "var(--page-shell-border)" }}
       >
 
@@ -333,30 +381,7 @@ export const LeaderboardJazzStatic: React.FC = () => {
               </div>
             </div>
             {/* Player details */}
-            <div className="flex items-center justify-center gap-1 mt-2.5 w-full px-1">
-              <span className={`text-[12px] font-bold truncate text-center ${rank2
-                ? isDarkTheme ? "text-white" : "text-slate-800"
-                : isDarkTheme ? "text-white/40 italic" : "text-slate-400 italic"
-                }`}>
-                {rank2 ? rank2.msisdn : "Awaiting Player"}
-              </span>
-              {rank2?.isCurrentUser && (
-                <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#FFCA20] text-black shrink-0">
-                  You
-                </span>
-              )}
-            </div>
-            <div className="flex items-center justify-center gap-1 mt-0.5">
-              {rank2 ? (
-                <span className={`text-[12.5px] font-black ${isDarkTheme ? "text-[#FFCA20]" : "text-[#dfa208]"}`}>
-                  {formatScore(rank2.score)}
-                </span>
-              ) : (
-                <span className={`text-[11px] font-semibold tracking-wide ${isDarkTheme ? "text-white/30" : "text-slate-400"}`}>
-                  Unclaimed
-                </span>
-              )}
-            </div>
+            <PodiumPlayerDetails player={rank2} isDarkTheme={isDarkTheme} />
           </div>
 
           {/* ──────────────── Rank 1 (Center - Elevated) ──────────────── */}
@@ -384,21 +409,7 @@ export const LeaderboardJazzStatic: React.FC = () => {
               </div>
             </div>
             {/* Player details */}
-            <div className="flex items-center justify-center gap-1 mt-2.5 w-full px-1">
-              <span className={`text-[12.5px] font-black truncate text-center ${isDarkTheme ? "text-white" : "text-slate-800"}`}>
-                {rank1.msisdn}
-              </span>
-              {rank1.isCurrentUser && (
-                <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#FFCA20] text-black shrink-0">
-                  You
-                </span>
-              )}
-            </div>
-            <div className="flex items-center justify-center gap-1 mt-0.5">
-              <span className={`text-[13px] font-black ${isDarkTheme ? "text-[#FFCA20]" : "text-[#dfa208]"}`}>
-                {formatScore(rank1.score)}
-              </span>
-            </div>
+            <PodiumPlayerDetails player={rank1} isFirst isDarkTheme={isDarkTheme} />
           </div>
 
           {/* ──────────────── Rank 3 (Right) ──────────────── */}
@@ -439,44 +450,21 @@ export const LeaderboardJazzStatic: React.FC = () => {
               </div>
             </div>
             {/* Player details */}
-            <div className="flex items-center justify-center gap-1 mt-2.5 w-full px-1">
-              <span className={`text-[12px] font-bold truncate text-center ${rank3
-                ? isDarkTheme ? "text-white" : "text-slate-800"
-                : isDarkTheme ? "text-white/40 italic" : "text-slate-400 italic"
-                }`}>
-                {rank3 ? rank3.msisdn : "Awaiting Player"}
-              </span>
-              {rank3?.isCurrentUser && (
-                <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-[#FFCA20] text-black shrink-0">
-                  You
-                </span>
-              )}
-            </div>
-            <div className="flex items-center justify-center gap-1 mt-0.5">
-              {rank3 ? (
-                <span className={`text-[12.5px] font-black ${isDarkTheme ? "text-[#FFCA20]" : "text-[#dfa208]"}`}>
-                  {formatScore(rank3.score)}
-                </span>
-              ) : (
-                <span className={`text-[11px] font-semibold tracking-wide ${isDarkTheme ? "text-white/30" : "text-slate-400"}`}>
-                  Unclaimed
-                </span>
-              )}
-            </div>
+            <PodiumPlayerDetails player={rank3} isDarkTheme={isDarkTheme} />
           </div>
 
         </div>
 
         {/* ───────────────── LIST OF PLAYERS ───────────────── */}
         <div
-          className="theme-leaderboard-list mx-4 rounded-[32px] flex-1 flex flex-col mt-6 px-5 pt-3 pb-4 overflow-y-auto relative scrollbar-none transition-colors duration-300 shadow-lg dark:backdrop-blur-xl dark:shadow-[inset_0_4px_24px_rgba(0,0,0,0.2),0_-4px_1px_rgba(255,255,255,0.7)]"
+          className="theme-leaderboard-list mx-4 rounded-[32px] flex flex-col mt-6 px-5 py-3 relative transition-colors duration-300 shadow-lg dark:shadow-[inset_0_4px_24px_rgba(0,0,0,0.2),0_-4px_1px_rgba(255,255,255,0.7)]"
         >
           {/* Glowing brand yellow accent indicator capsule centered at top edge */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
             <div className="w-12 h-[3.5px] bg-brand-yellow-100 rounded-full shadow-[0_0_12px_#FFCA20]" />
           </div>
 
-          <div className={restPlayers.length === 0 ? "flex-1 flex flex-col items-center justify-center" : ""}>
+          <div className={restPlayers.length === 0 ? "flex flex-col items-center justify-center" : ""}>
             {restPlayers.map((player, idx) => {
               const isCurrentUser = player.isCurrentUser;
               return (

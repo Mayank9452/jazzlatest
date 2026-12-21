@@ -428,7 +428,7 @@
         --tab-inactive-text: var(--gray-500);
 
         /* Popups & Modals (Dark) */
-        --popup-backdrop: rgba(0, 0, 0, 0.55);
+        --popup-backdrop: rgba(0, 0, 0, 0.40);
         --popup-bg: transparent;
         --popup-border: rgba(255, 255, 255, 0.22);
         --popup-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
