@@ -540,7 +540,7 @@ function SpinWheelUpdatedVoucher3({ }) {
             <div className="flex flex-col gap-0 p-4 cs-pt-0 pt-4 space-y-0 sm:space-y-0 sm:min-h-[80vh] cs-mt-0">
                 {/* Wheel Container */}
                 <div className="flex flex-col items-center space-y-4 mb-4">
-                    <div className="relative mt-0">
+                    <div className="relative mb-4">
                         <div className="relative flex flex-col gap-2">
                             <div className="relative flex flex-col gap-0">
                                 {/* Spinner */}
