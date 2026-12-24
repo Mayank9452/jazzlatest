@@ -189,7 +189,7 @@ const HeroSliderTwoNewTesting: React.FC<HeroSliderTwoProps> = ({ heroGames, onCo
                                                     <img
                                                         src={getGameImage(game?.tournament_name, game?.tournament_game_image)}
                                                         alt={game?.tournament_name}
-                                                        loading="lazy"
+                                                        // loading="lazy"
                                                         // @ts-ignore
                                                         fetchPriority="high"
                                                         decoding="async"

@@ -12,6 +12,7 @@ import {
 } from "../features/jazzSpinWin/jazzSpinWinSlice";
 import { fetchJazzProfileThunk } from "../features/jazzProfile/jazzProfileSlice";
 import { PopupCorners } from "./ui/PopupCorners";
+import { SpinWonPrizeLine } from "@/utils/rewardUtils";
 
 interface PopupSpinWheelProps {
     isShow: boolean;
@@ -547,6 +548,8 @@ export const PopupSpinWheel: React.FC<PopupSpinWheelProps> = ({ isShow, onClose 
                                         <h3 className="text-xl font-bold theme-accent-text leading-tight mb-3">
                                             Congratulations!
                                         </h3>
+
+                                        <SpinWonPrizeLine result={result} />
 
                                         <p className="text-sm theme-muted-text font-semibold leading-relaxed mt-1">
                                             Your spin reward has been credited to your account.

@@ -12,9 +12,24 @@ const getAuthHeaders = () => {
   return headers;
 };
 
+const encodeBase64Id = (id: string | number): string => {
+  const str = String(id).trim();
+  if (/^\d+$/.test(str)) {
+    return btoa(str);
+  }
+  try {
+    if (btoa(atob(str)) === str) {
+      return str;
+    }
+  } catch {
+    // Fallback to encoding below
+  }
+  return btoa(str);
+};
+
 // Fetch Live Tournament
 export const getJazzLiveTournament = async (tournamentId: string | number) => {
-  const encodedId = btoa(String(tournamentId));
+  const encodedId = encodeBase64Id(tournamentId);
   const res = await fetch(jazzFrontendAPI.liveTournament, {
     method: "POST",
     headers: getAuthHeaders(),
@@ -28,7 +43,7 @@ export const getJazzLiveTournament = async (tournamentId: string | number) => {
 
 // Play Live Tournament
 export const postJazzPlayLiveTournament = async (tournamentId: string | number) => {
-  const encodedId = btoa(String(tournamentId));
+  const encodedId = encodeBase64Id(tournamentId);
   const res = await fetch(jazzFrontendAPI.playLiveTournament, {
     method: "POST",
     headers: getAuthHeaders(),
@@ -46,13 +61,13 @@ export const postJazzLiveTournamentScore = async (
   gameId: string | number,
   playerProfileId: string | number
 ) => {
-  const encodedId = btoa(String(tournamentId));
+  const encodedId = encodeBase64Id(tournamentId);
   const res = await fetch(jazzFrontendAPI.updateLiveTournamentPlayerScore, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({
       tournament_id: encodedId,
-      game_id: String(gameId),
+      game_id: encodeBase64Id(gameId),
       skillpod_player_id: String(playerProfileId),
       redirect: "redirect_tournament",
     }),
@@ -65,7 +80,7 @@ export const postJazzLiveTournamentScore = async (
 
 // Tournament Leaderboard
 export const getJazzTournamentLeaderboard = async (tournamentId: string | number) => {
-  const encodedId = btoa(String(tournamentId));
+  const encodedId = encodeBase64Id(tournamentId);
   const res = await fetch(jazzFrontendAPI.liveTournamentLeaderboard, {
     method: "POST",
     headers: getAuthHeaders(),

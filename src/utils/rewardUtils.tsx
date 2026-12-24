@@ -226,3 +226,35 @@ export const RewardIcon: React.FC<{
       return <Coins className={className} />;
   }
 };
+
+/**
+ * Formats a spin wheel win prize label without duplicating prefixes or dropping units.
+ */
+export function getSpinWonPrizeText(result: any): string {
+  const rawPrize = String(result?.prize || result?.value || "").trim();
+  const rawName = String(result?.name || result?.resultText || "").trim();
+  if (rawPrize) {
+    if (/^\d[\d,]*$/.test(rawPrize)) {
+      return rawName || `${rawPrize} Coins`;
+    }
+    return rawPrize;
+  }
+  return rawName;
+}
+
+export const SpinWonPrizeLine: React.FC<{ result: any }> = ({ result }) => {
+  const wonRewardLabel = getSpinWonPrizeText(result);
+  if (!wonRewardLabel) return null;
+  const hasWonPrefix = /^(you\s+won|won|congratulations)/i.test(wonRewardLabel);
+  return (
+    <p className="text-base font-bold text-white mb-2">
+      {hasWonPrefix ? (
+        wonRewardLabel
+      ) : (
+        <>
+          You Won <span className="theme-accent-text">{wonRewardLabel}</span>!
+        </>
+      )}
+    </p>
+  );
+};

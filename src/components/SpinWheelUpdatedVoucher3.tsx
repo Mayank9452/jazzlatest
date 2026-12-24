@@ -32,6 +32,8 @@ import LosePopUpPage from "./LosePopUpPage";
 import { resolveUserAvatar } from "@/utils/userUtils";
 import { BottomNavBarNew } from "./BottomNavBarNew";
 import { PopupCorners } from "./ui/PopupCorners";
+import SpinUsedPopup from "./SpinUsedPopup";
+import { SpinWonPrizeLine } from "@/utils/rewardUtils";
 // import RedeemSpinPopup from "./RedeemSpinPopup";
 
 dayjs.extend(utc);
@@ -165,6 +167,7 @@ function SpinWheelUpdatedVoucher3({ }) {
     const [subscriptionPopup, setSubscriptionPopup] = useState(false);
     const [isWheelReady, setIsWheelReady] = useState(true);
     const [getPlaycoin, setPlaycoin] = useState<any>("");
+    const [showSpinUsedPopup, setShowSpinUsedPopup] = useState(false);
     // const [showRedeemPopup, setShowRedeemPopup] = useState(false);
     // const [hasShownInitialPopup, setHasShownInitialPopup] = useState(false);
 
@@ -275,11 +278,10 @@ function SpinWheelUpdatedVoucher3({ }) {
             if (needsInfo) {
                 await dispatch(fetchJazzSpinWinInfoThunk());
             }
-
-            setIsWheelReady(true);
         } catch (error) {
             console.error("error::", error);
         } finally {
+            setIsWheelReady(true);
             setLoading(false);
         }
     };
@@ -322,8 +324,13 @@ function SpinWheelUpdatedVoucher3({ }) {
     };
 
     const spinWheel = async () => {
-        if (isSpinning || !isWheelReady || isRestricted) {
-            console.log("spinWheel early exit:", { isSpinning, isWheelReady, isRestricted });
+        if (isSpinning || !isWheelReady) {
+            console.log("spinWheel early exit:", { isSpinning, isWheelReady });
+            return;
+        }
+
+        if (isRestricted) {
+            setShowSpinUsedPopup(true);
             return;
         }
 
@@ -362,6 +369,7 @@ function SpinWheelUpdatedVoucher3({ }) {
 
             setTimeout(async () => {
                 setIsSpinning(false);
+                setIsWheelReady(true);
 
                 // Call processJazzSpinWinThunk with the landed wheel_id
                 let backendResult: any = null;
@@ -481,12 +489,12 @@ function SpinWheelUpdatedVoucher3({ }) {
         <button
             onClick={() => spinWheel()}
             className={cn(
-                "theme-cta-btn w-full py-2.5 rounded-xl flex items-center justify-center gap-1 text-lg font-bold shadow-md active:scale-90 transition-all shrink-0 pointer-events-auto",
-                (isSpinning || Boolean(result) || loading || !isWheelReady || isRestricted) &&
+                "theme-cta-btn w-full py-2.5 rounded-xl flex items-center justify-center gap-1 text-lg font-bold shadow-md active:scale-90 transition-all shrink-0 pointer-events-auto cursor-pointer",
+                (isSpinning || Boolean(result) || loading || !isWheelReady) &&
                 "opacity-50 cursor-not-allowed active:scale-100 hover:brightness-100"
             )}
             aria-label="Spin Wheel"
-            disabled={isSpinning || Boolean(result) || loading || !isWheelReady || isRestricted}
+            disabled={isSpinning || Boolean(result) || loading || !isWheelReady}
         >
             {isSpinning ? "Spinning..." : "Spin"}
         </button>
@@ -982,6 +990,8 @@ function SpinWheelUpdatedVoucher3({ }) {
                                         Congratulations!
                                     </h3>
 
+                                    <SpinWonPrizeLine result={result} />
+
                                     <p className="text-sm theme-muted-text font-semibold leading-relaxed mt-1">
                                         Your spin reward has been credited to your account.
                                     </p>
@@ -1071,6 +1081,15 @@ function SpinWheelUpdatedVoucher3({ }) {
                         {restrictedMessage}
                     </div>
                 )}
+
+                <SpinUsedPopup
+                    isOpen={showSpinUsedPopup}
+                    message={restrictedMessage}
+                    onClose={() => {
+                        setShowSpinUsedPopup(false);
+                        navigate("/");
+                    }}
+                />
             </div>
             <BottomNavBarNew />
         </div>

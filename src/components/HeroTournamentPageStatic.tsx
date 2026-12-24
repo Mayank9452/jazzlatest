@@ -17,16 +17,27 @@ import {
     Users,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-import { fetchLiveTournament, playLiveTournament } from "@/apiServices/igplApi";
 import { postJazzPlayLiveTournament } from "@/features/jazzTournament/jazzTournamentAPI";
 import GameViewerNew from "./GameViewerNew";
-import { TopBar } from "./TopBar";
-import { BottomNavBar } from "./BottomNavBar";
 import LeaderboardJoinPopup from "./LeaderboardJoinPopup";
 import { BottomNavBarNew } from "./BottomNavBarNew";
 import { getRewardDisplayInfo, getTournamentPrizePoolInfo, RewardIcon } from "@/utils/rewardUtils";
 import { resolveUserAvatar } from "@/utils/userUtils";
 import { PopupCorners } from "./ui/PopupCorners";
+
+const decodeBase64Id = (value: unknown): string => {
+    if (value === null || value === undefined) return "";
+    const str = String(value).trim();
+    if (!str || /^\d+$/.test(str)) return str;
+    try {
+        if (btoa(atob(str)) === str) {
+            return atob(str);
+        }
+    } catch {
+        // Fallback to raw string if not valid base64
+    }
+    return str;
+};
 
 const HeroTournamentPageStatic: React.FC = () => {
     const location = useLocation();
@@ -92,9 +103,12 @@ const HeroTournamentPageStatic: React.FC = () => {
 
     // Fetch and Sync Live Tournament Data with Redux (always refreshes on mount unless already loading)
     useEffect(() => {
-        if (!tournament_id) return;
+        if (!tournament_id) {
+            setLoading(false);
+            return;
+        }
         const currentLiveId = liveTournament?.tournamentInfo?.tournament_id || liveTournament?.tournament_id;
-        if (!liveTournament || String(currentLiveId) !== String(tournament_id)) {
+        if (!liveTournament || decodeBase64Id(currentLiveId) !== decodeBase64Id(tournament_id)) {
             setLoading(true);
         }
         if (liveTournamentStatus !== "loading") {
@@ -112,7 +126,7 @@ const HeroTournamentPageStatic: React.FC = () => {
 
     useEffect(() => {
         const currentLiveId = liveTournament?.tournamentInfo?.tournament_id || liveTournament?.tournament_id;
-        if (liveTournament && (!tournament_id || String(currentLiveId) === String(tournament_id))) {
+        if (liveTournament && (!tournament_id || decodeBase64Id(currentLiveId) === decodeBase64Id(tournament_id))) {
             setLiveTournamentData(liveTournament);
             setJoined(parseJoinedStatus(liveTournament.joinedStatus ?? liveTournament.joined));
             setLoading(false);
@@ -161,12 +175,12 @@ const HeroTournamentPageStatic: React.FC = () => {
     const formatGameHelp = (helpText: string | undefined) => {
         if (!helpText) return "Loading instructions...";
         try {
-            return decodeURIComponent(helpText)
-                .replace(/[^a-zA-Z0-9.,!?:\-\s]/g, " ") // Clean up layout strings safely
+            return decodeURIComponent(helpText.replace(/\+/g, " "))
+                .replace(/[^a-zA-Z0-9.,!?:'’\-\s]/g, " ") // Clean up layout strings safely
                 .replace(/\s+/g, " ")
                 .trim();
         } catch (e) {
-            return helpText.replace(/\s+/g, " ").trim();
+            return helpText.replace(/\+/g, " ").replace(/\s+/g, " ").trim();
         }
     };
 
@@ -203,6 +217,8 @@ const HeroTournamentPageStatic: React.FC = () => {
                 info?.game_id ||
                 "4";
 
+            const rawGameId = decodeBase64Id(gameId) || "4";
+
             const resolvedGameTitle =
                 info?.game_name ||
                 info?.tournament_name ||
@@ -212,10 +228,10 @@ const HeroTournamentPageStatic: React.FC = () => {
             const gameUrl =
                 playData?.game_play_link ||
                 playData?.play_link ||
-                `https://games.igpl.pro/xml-api/play-game?partnercode=test-001&playerid=${playerProfileId}&gameid=${gameId}`;
+                `https://games.igpl.pro/xml-api/play-game?partnercode=test-001&playerid=${playerProfileId}&gameid=${rawGameId}`;
 
             // Navigate to PlayGamesUpdatedNew with tournament metadata in state
-            navigate(`/games/${gameId}`, {
+            navigate(`/games/${encodeURIComponent(String(gameId))}`, {
                 state: {
                     isTournament: true,
                     tournament_id: tournamentId,
@@ -269,7 +285,12 @@ const HeroTournamentPageStatic: React.FC = () => {
 
     // Safe checks for metadata fields
     const info = liveTournamentData?.tournamentInfo;
-    const bannerImage = info?.game_image_url || rawBannerImage;
+    const gameImageFile = info?.game_image ? String(info.game_image).replace(/\\/g, "").trim() : "";
+    const bannerImage = gameImageFile
+        ? (gameImageFile.startsWith("http://") || gameImageFile.startsWith("https://")
+            ? gameImageFile
+            : `https://jazzgplapi.gamenow.com.pk/uploads/3Dwebp/character/${gameImageFile.replace(/^\/+/, "")}`)
+        : rawBannerImage;
     const gameTitle = info?.game_name || info?.tournament_name || initialGameTitle;
     const rewardTypeLabel = () => {
         if (!info) return "Rewards";

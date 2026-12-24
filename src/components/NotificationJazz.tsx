@@ -545,13 +545,13 @@ export default function NotificationJazz() {
                 </p>
 
                 <div className="mt-5 w-full flex gap-3">
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => setConfirmAction(null)}
                     className="flex-1 py-3 rounded-2xl font-semibold text-base border border-white/25 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-all cursor-pointer"
                   >
                     Cancel
-                  </button>
+                  </button> */}
                   <button
                     type="button"
                     onClick={handleConfirmDelete}

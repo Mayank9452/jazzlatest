@@ -68,7 +68,7 @@ export default function PrivacyPolicyPageNew() {
   return (
     <>
       <div className="theme-page relative overflow-hidden min-h-[calc(100vh-95px)] pb-10">
-        {isDark ? <DarkModeBackground /> : <LightModeBackground />}
+        {/* {isDark ? <DarkModeBackground /> : <LightModeBackground />} */}
         {/* Ambient top gradient glow */}
         <div
           className="theme-ambient-glow-subtle pointer-events-none fixed inset-x-0 top-0 h-80 z-0"
