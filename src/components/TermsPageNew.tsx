@@ -113,7 +113,7 @@ export default function TermsPageNew() {
 
         <div className="px-2 max-w-md mx-auto relative z-10">
           {/* Scrollable Terms Content Card */}
-          <div className="theme-glass-card rounded-xl p-5 max-h-[calc(100vh-150px)] overflow-y-auto relative text-sm leading-relaxed transition-all duration-300">
+          <div className="rounded-xl p-5 max-h-[calc(100vh-150px)] overflow-y-auto relative text-sm text-justify leading-relaxed transition-all duration-300">
             <div className="space-y-4">
               <p className="text-center font-bold text-brand-gold-100 dark:text-white">
                 AdvantageX Digital Pte Ltd. - Gamebox Premier League (GPL)
@@ -139,7 +139,7 @@ export default function TermsPageNew() {
                 If you have downloaded Our PWA / App from Google Play Store, You will also be subject to Google Play Terms of Service. If there is any conflict between Google Play Terms of Service and this Agreement with respect to your use of the App, then, this Agreement shall prevail.
               </p>
 
-              <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mt-6">
+              <h5 className="font-bold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mt-6">
                 Definitions
               </h5>
 
@@ -185,7 +185,7 @@ export default function TermsPageNew() {
                 </li>
               </ul>
 
-              <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mt-6">
+              <h5 className="font-bold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mt-6">
                 Terms & Conditions Detail
               </h5>
 

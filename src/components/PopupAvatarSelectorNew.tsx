@@ -193,7 +193,7 @@ const PopupAvatarSelectorNew: React.FC<PopupAvatarSelectorProps> = ({
                                 </div>
 
                                 {/* Avatar Grid - 3 Columns */}
-                                <div className="grid grid-cols-3 gap-x-3 gap-y-4 max-h-[380px] overflow-y-auto pr-1 custom-scrollbar bg-muted/40 dark:bg-white/5 p-3 rounded-2xl">
+                                <div className="grid grid-cols-3 gap-x-3 gap-y-4 max-h-[380px] overflow-y-auto pr-1 custom-scrollbar  p-3 rounded-2xl">
                                     {avatars.map((avatarItem) => {
                                         const avatar = avatarItem.img;
                                         const cost = Number(avatarItem.coins || 0) || 0;
@@ -208,11 +208,11 @@ const PopupAvatarSelectorNew: React.FC<PopupAvatarSelectorProps> = ({
                                                         setErrorMessage(null);
                                                         onSelect(avatar);
                                                     }}
-                                                    className={`relative aspect-square w-full rounded-[2rem] border transition-all duration-200 active:scale-95 flex items-center justify-center ${isSelected
-                                                        ? "ring-2 ring-brand-yellow-100 ring-offset-2 ring-offset-background border-transparent scale-105"
+                                                    className={`relative aspect-square w-full rounded-[2rem] border overflow-hidden transition-all duration-200 active:scale-95 flex items-center justify-center ${isSelected
+                                                        ? "ring-2 ring-brand-yellow-100 border-brand-yellow-100 scale-105 bg-brand-yellow-100/10"
                                                         : isAffordable
-                                                            ? "ring-0 border-border hover:border-brand-yellow-100/50 hover:bg-muted/60"
-                                                            : "ring-0 border-border/50 bg-muted/30 hover:border-border"
+                                                            ? "ring-0 border-white/20 bg-white/5 hover:border-brand-yellow-100/60 hover:bg-white/10"
+                                                            : "ring-0 border-white/10 bg-black/25 hover:border-white/25"
                                                         }`}
                                                 >
                                                     <img
@@ -229,19 +229,19 @@ const PopupAvatarSelectorNew: React.FC<PopupAvatarSelectorProps> = ({
                                                         </div>
                                                     )}
                                                     {!isAffordable && (
-                                                        <div className="absolute bottom-1.5 right-1.5 w-6 h-6 bg-black/60 border border-brand-yellow-100/30 rounded-full flex items-center justify-center shadow-lg">
+                                                        <div className="absolute bottom-1.5 right-1.5 w-6 h-6 bg-black/70 border border-brand-yellow-100/40 rounded-full flex items-center justify-center shadow-lg">
                                                             <Lock className="w-3 h-3 text-brand-yellow-100" />
                                                         </div>
                                                     )}
                                                 </button>
 
                                                 {/* Cost layout below image */}
-                                                <div className="flex items-center gap-1 bg-muted/80 dark:bg-white/10 px-2 py-0.5 rounded-full border border-border">
-                                                    <span className={`text-sm font-medium ${isAffordable ? "text-foreground" : "text-brand-gold-100 font-extrabold"}`}>
+                                                <div className="flex items-center gap-1 bg-black/45 dark:bg-white/10 px-2.5 py-0.5 rounded-full border border-white/20">
+                                                    <span className={`text-sm font-semibold ${isAffordable ? "text-white" : "theme-accent-text font-bold"}`}>
                                                         {cost > 0 ? cost : "Free"}
                                                     </span>
                                                     {cost > 0 && (
-                                                        <Coins className="w-4 h-4 font-bold theme-accent-text shrink-0" />
+                                                        <Coins className="w-4 h-4 theme-accent-text shrink-0" />
                                                     )}
                                                 </div>
                                             </div>
@@ -250,7 +250,7 @@ const PopupAvatarSelectorNew: React.FC<PopupAvatarSelectorProps> = ({
                                 </div>
 
                                 {isInsufficientCoins && (
-                                    <p className="mt-3 text-center text-xs font-semibold text-brand-gold-100">
+                                    <p className="mt-3 text-center text-xs font-semibold theme-accent-text">
                                         Insufficient coins. You need {selectedCost} coins ({userCoins} available).
                                     </p>
                                 )}

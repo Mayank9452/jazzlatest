@@ -260,8 +260,8 @@ export default function NotificationJazz() {
         ? "bg-gradient-to-br from-brand-gray-300/20 via-brand-gray-300/5 to-transparent border border-brand-gray-300/30"
         : "bg-brand-gray-300/10 border border-brand-gray-300/25 text-brand-gray-500",
       capsuleBg: isDark
-        ? "bg-brand-gray-300/5 border border-brand-gray-300/15 text-brand-gray-400"
-        : "bg-brand-gray-300/10 border border-brand-gray-300/20 text-brand-gray-500",
+        ? "bg-white/10 border border-white/20 text-white/90"
+        : "bg-slate-100 border border-slate-300 text-slate-700",
       accentBar: "from-brand-yellow-100 via-brand-yellow-200 to-brand-gold-100",
       glowColor: "rgba(117, 117, 117, 0.15)",
       hoverShadow: "group-hover:shadow-[0_0_20px_rgba(117,117,117,0.12)]",
@@ -382,7 +382,7 @@ export default function NotificationJazz() {
                       isDark
                     );
 
-                    const descColor = isDark ? "text-white/80" : "text-brand-gray-400 font-semibold";
+                    const descColor = isDark ? "text-white/80" : "text-brand-gray-400";
 
                     return (
                       <motion.div
@@ -411,8 +411,8 @@ export default function NotificationJazz() {
                         {/* Right: Info details */}
                         <div className="flex-1 flex flex-col min-w-0 z-10 text-start">
                           {/* Title & Date */}
-                          <div className="min-w-0 pr-8">
-                            <div className="flex items-center gap-2 mb-1.5">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 mb-1.5 pr-8">
                               {/* Pulsing Status Dot */}
                               <span className="relative flex h-1.5 w-1.5 shrink-0">
                                 <span className={`animate-ping absolute inline-flex h-full w-full rounded-full bg-gradient-to-r ${meta.accentBar} opacity-75`}></span>

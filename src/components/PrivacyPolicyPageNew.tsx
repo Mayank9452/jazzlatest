@@ -113,10 +113,10 @@ export default function PrivacyPolicyPageNew() {
 
         <div className="px-2 max-w-md mx-auto relative z-10">
           {/* Scrollable Privacy Content Card */}
-          <div className="theme-glass-card rounded-sm p-5 max-h-[calc(100vh-150px)] overflow-y-auto relative text-sm leading-relaxed transition-all duration-300">
+          <div className="rounded-sm p-5 max-h-[calc(100vh-150px)] overflow-y-auto relative text-sm text-justify leading-relaxed transition-all duration-300">
             <div className="space-y-5">
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   1. GENERAL
                 </h5>
                 <p className="mb-2">
@@ -156,7 +156,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   2. INFORMATION COLLECTED
                 </h5>
                 <p className="font-bold text-brand-gold-100 dark:text-white mb-1">
@@ -205,7 +205,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   3. DISCLOSURE OF PERSONAL INFORMATION
                 </h5>
                 <p className="mb-2">
@@ -233,7 +233,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   4. CONFIDENTIALITY
                 </h5>
                 <p className="mb-2">
@@ -251,7 +251,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   5. SECURITY
                 </h5>
                 <p className="mb-2">
@@ -273,7 +273,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   6. COOKIES
                 </h5>
                 <p className="mb-2">
@@ -295,7 +295,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   7. UPDATES AND CHANGES TO PRIVACY POLICY
                 </h5>
                 <p className="mb-2">
@@ -305,7 +305,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   8. YOUR RIGHTS
                 </h5>
                 <p className="mb-2">
@@ -315,7 +315,7 @@ export default function PrivacyPolicyPageNew() {
               </div>
 
               <div>
-                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-300 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
+                <h5 className="font-extrabold text-brand-gold-100 dark:text-brand-yellow-100 uppercase tracking-wider text-[13px] border-b border-border pb-1 mb-2">
                   9. RESTRICTION OF LIABILITY
                 </h5>
                 <p className="mb-2">
