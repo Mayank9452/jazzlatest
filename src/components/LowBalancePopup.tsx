@@ -100,11 +100,12 @@ export default function LowBalancePopup({ visible, onClose, avatarUrl }: LowBala
               </div>
 
               {/* Message Content */}
-              <h2 className="text-xl font-bold theme-accent-text leading-tight mb-3">
+              <h2 className="text-lg font-bold theme-accent-text leading-tight mb-3">
                 Low Balance !
               </h2>
               <p className="text-sm theme-muted-text font-semibold leading-relaxed">
-                Insufficient balance. Please top up your account to continue playing
+                {/* Insufficient balance. Please top up your account to continue playing */}
+                You are currently inactive due to low balance. Load up your mobile balance to continue playing!
               </p>
 
               {/* Action Button */}
@@ -113,7 +114,8 @@ export default function LowBalancePopup({ visible, onClose, avatarUrl }: LowBala
                   className="theme-cta-btn text-base h-12 w-full font-semibold rounded-2xl shadow-lg transition-all active:scale-95 cursor-pointer"
                   onClick={onClose}
                 >
-                  {t.okayGotIt || "OK, Got it"}
+                  {/* {t.okayGotIt || "OK, Got it"} */}
+                  OK
                 </Button>
               </div>
             </motion.div>

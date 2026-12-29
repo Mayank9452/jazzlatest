@@ -319,7 +319,7 @@ const UpcomingTournaments: React.FC<UpcomingTournamentsProps> = ({
                         >
                             {/* Premium Image Card Container (Square shape reference from CategoryNavigationTesting) */}
                             <div
-                                className="theme-tile-frame w-[110px] h-[110px] rounded-[2rem] p-1 flex items-center justify-center transition-all duration-300 overflow-hidden group-hover:shadow-[0_6px_20px_rgba(255,202,32,0.25)]"
+                                className="theme-tile-frame w-[110px] h-[110px] p-0.5 rounded-[2rem] flex items-center justify-center transition-all duration-300 overflow-hidden group-hover:shadow-[0_6px_20px_rgba(255,202,32,0.25)]"
                             >
                                 <img
                                     src={imageUrl}

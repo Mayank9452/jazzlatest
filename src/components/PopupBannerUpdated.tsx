@@ -108,14 +108,14 @@ const PopupBannerUpdated: React.FC<PopupBannerUpdatedProps> = ({ onClose }) => {
               </div>
 
               {/* Title */}
-              <h2 className="text-xl font-bold theme-accent-text leading-tight mb-3">
+              <h2 className="text-lg font-bold theme-accent-text break-words leading-tight mb-3">
                 Welcome to <br />
-                Gamenow Premier League
+                Gaming Premier League (GPL)
               </h2>
 
               {/* Description */}
               <p className="text-sm theme-muted-text font-semibold leading-relaxed mb-4">
-                Start Playing tournament and win amazing prizes
+                Start playing tournaments and win rewards everyday
               </p>
 
               {/* Action Button */}
@@ -124,7 +124,7 @@ const PopupBannerUpdated: React.FC<PopupBannerUpdatedProps> = ({ onClose }) => {
                   className="theme-cta-btn text-base h-12 w-full font-semibold rounded-2xl shadow-lg transition-all active:scale-95 cursor-pointer"
                   onClick={handleClose}
                 >
-                  Let's Play
+                  LET'S PLAY
                 </Button>
               </div>
             </motion.div>

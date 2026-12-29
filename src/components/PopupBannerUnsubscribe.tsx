@@ -121,13 +121,14 @@ const PopupBannerUnsubscribe = ({
               </div>
 
               {data?.title && (
-                <h2 className="text-xl font-bold theme-accent-text leading-tight mb-3">
+                <h2 className="text-lg font-bold theme-accent-text leading-tight mb-3">
                   {data.title}
                 </h2>
               )}
               {data?.description && (
                 <p className="text-sm theme-muted-text font-semibold leading-relaxed">
-                  {data.description}
+                  {/* {data.description} */}
+                  Are you sure you want to Unsubscribe? You will lose access to all your Coins and Leaderboard rankings.
                 </p>
               )}
 
@@ -139,7 +140,8 @@ const PopupBannerUnsubscribe = ({
                     onClose?.();
                   }}
                 >
-                  {confirmText || t.subscribeNow}
+                  {/* {confirmText || t.subscribeNow} */}
+                  CONFIRM
                 </Button>
               </div>
             </motion.div>

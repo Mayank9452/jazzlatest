@@ -55,11 +55,11 @@ export const LeaderboardJoinPopup: React.FC<LeaderboardJoinPopupProps> = ({
                         </div>
 
                         {/* Message Title & Subtitle */}
-                        <h3 className="text-xl font-bold theme-accent-text leading-tight mb-3">
+                        <h3 className="text-lg font-bold theme-accent-text leading-tight mb-3">
                             Leaderboard Locked
                         </h3>
                         <p className="text-sm theme-muted-text font-semibold leading-relaxed px-2">
-                            To view the Leaderboard play the tournament
+                            Play the tournament to view the Leaderboard
                         </p>
 
                         {/* CTA Buttons */}
@@ -77,7 +77,7 @@ export const LeaderboardJoinPopup: React.FC<LeaderboardJoinPopupProps> = ({
                                         : "active:scale-95 cursor-pointer"
                                         }`}
                                 >
-                                    Play Tournament
+                                    PLAY
                                 </button>
                             )}
                             {/* <button

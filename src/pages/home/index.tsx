@@ -550,7 +550,7 @@ const CategoryNavigationIcon = () => {
             >
               {/* Solid Yellow Square Container */}
               <div
-                className="w-[64px] h-[64px] rounded-lg flex items-center justify-center border-2 transition-transform duration-300 bg-brand-yellow-100 border-brand-black-100 dark:border-white shadow-[0_6px_15px_rgba(255,202,32,0.25)] hover:scale-105"
+                className="w-[64px] h-[64px] rounded-lg flex items-center justify-center border-2 transition-transform duration-300 bg-brand-yellow-100 border-brand-black-100 dark:border-white hover:scale-105"
               >
                 {getCategoryIcon(cat.id, "w-12 h-12 transition-transform duration-300")}
               </div>
